@@ -42,11 +42,12 @@ impl Permission {
 mod tests {
     use super::*;
     use context::Verified;
-    use xcore::{Established, PartyId, mechanism};
+    use xcore::mechanism::stand_in;
+    use xcore::{Established, PartyId};
 
     fn isa06() -> AuthenticatedIdentity {
         AuthenticatedIdentity::new(
-            mechanism::edi_x12_interchange(),
+            stand_in::edi_x12_interchange(),
             "ISA06=PARTYX",
             Established::Detected,
             Verified::Claimed,

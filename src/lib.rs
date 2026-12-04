@@ -153,12 +153,13 @@ mod tests {
     use authorize::Action;
     use authorize::subject::Subject;
     use context::{Alignment, AuthenticatedIdentity, Minimum, OnMisalignment, Verified};
-    use xcore::{Established, mechanism};
+    use xcore::Established;
+    use xcore::mechanism::stand_in;
 
     /// The connection: a VAN's certificate, proven, the VAN's own Party.
     fn van() -> AuthenticatedIdentity {
         AuthenticatedIdentity::new(
-            mechanism::mutual_tls(),
+            stand_in::mutual_tls(),
             "CN=van.example",
             Established::Passed,
             Verified::Proven,
@@ -169,7 +170,7 @@ mod tests {
     /// An interchange sender as `verified` concluded it, resolved to `party`.
     fn isa06(value: &str, verified: Verified, party: Option<PartyId>) -> IdentityFacts {
         let identity = AuthenticatedIdentity::new(
-            mechanism::edi_x12_interchange(),
+            stand_in::edi_x12_interchange(),
             value,
             Established::Detected,
             verified,
@@ -322,7 +323,7 @@ mod tests {
             .agreed("X12-850", PartyId::new(7))
             .permitting(Permission::new(Subject::Anyone).to_present("X12-*"));
         let party_y = AuthenticatedIdentity::new(
-            mechanism::mutual_tls(),
+            stand_in::mutual_tls(),
             "CN=party-y.example",
             Established::Passed,
             Verified::Proven,
