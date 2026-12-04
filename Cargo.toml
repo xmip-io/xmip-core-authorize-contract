@@ -3,7 +3,7 @@ name = "xmip-core-authorize-contract"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/IlleNilsson/xmip-core-authorize-contract"
+repository = "https://github.com/xmip-io/xmip-core-authorize-contract"
 description = "Contract authorization: whether the identity the sender proved may present content under this Contract, from a list of what each Party or identity is permitted and the Party each agreed Contract is agreed with; a message-layer policy. A xmip-core-authorize technology."
 publish.workspace = true
 

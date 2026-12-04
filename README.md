@@ -1,6 +1,6 @@
 # xmip-core-authorize-contract
 
-Contract authorization: whether this identity may present content under this Contract, from a list of what each Party or identity is permitted and the Party each agreed Contract is agreed with; a message-layer policy. A technology of [xmip-core-authorize](https://github.com/IlleNilsson/xmip-core-authorize).
+Contract authorization: whether this identity may present content under this Contract, from a list of what each Party or identity is permitted and the Party each agreed Contract is agreed with; a message-layer policy. A technology of [xmip-core-authorize](https://github.com/xmip-io/xmip-core-authorize).
 
 The identity judged is the one the sender proved: the message identity
 where it was proven or vouched for, otherwise the transport identity —
@@ -25,4 +25,4 @@ the connection proved another Party; a permission for anyone names only
 its Contracts; an identity no permission covers is permitted nothing; a
 permission matches its subject and a Contract or its prefix. The included
 workflow is manual-only and calls the versioned shared workflow at
-`IlleNilsson/.github@v1`.
+`xmip-io/.github@v1`.
