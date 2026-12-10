@@ -21,7 +21,13 @@ impl Permission {
         }
     }
 
+    /// Permit one more Contract, or every name under a prefix ending in `*`.
     #[must_use]
+    #[expect(
+        clippy::wrong_self_convention,
+        reason = "a builder, read as the rule says it: permission to present X12-850; nothing \
+                  is converted"
+    )]
     pub fn to_present(mut self, contract: impl Into<String>) -> Self {
         self.contracts.push(contract.into());
         self

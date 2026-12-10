@@ -37,6 +37,7 @@ pub mod permission;
 use authorize::{Attempt, Authorizer, Decision};
 use context::IdentityFacts;
 pub use permission::Permission;
+use std::borrow::Cow;
 use xcore::{Layer, PartyId};
 
 /// The manifest leaf, and what a denial says it was denied by.
@@ -106,9 +107,9 @@ impl Authorizer for Contract {
         if let Some(agreed) = self.agreed_with(contract)
             && who.party_id != Some(agreed)
         {
-            let proved = who
-                .party_id
-                .map_or_else(|| "no Party".to_string(), |party| format!("Party {party}"));
+            let proved: Cow<'_, str> = who.party_id.map_or(Cow::Borrowed("no Party"), |party| {
+                Cow::Owned(format!("Party {party}"))
+            });
             return Some(Decision::denied(
                 NAME,
                 format!(
